@@ -1,0 +1,39 @@
+site_name: Documentación de la Actividad 2.1
+site_description: Despliegue de sitios estáticos con Jekyll y MkDocs (IAW)
+site_author: Percy Guitens
+site_url: https://percygh8.github.io/actividad21-4A/
+repo_url: https://github.com/PercyGH8/actividad21-4A
+
+theme:
+  name: material
+  language: es
+  features:
+    - navigation.tabs
+    - navigation.top
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: Modo oscuro
+    - scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+nav:
+  - Inicio: index.md
+  - Ejercicio 1B (S3): ejercicio1B.md
+  - Ejercicio 2B (S3): ejercicio2B.md
+  - Ejercicio 3B (S3): ejercicio3B.md
+  - Ejercicio 4B (S3 y CloudFront): ejercicio4B.md
