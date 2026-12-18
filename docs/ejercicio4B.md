@@ -31,18 +31,13 @@ ls site/index.html site/404.html
 
 El resultado queda en la carpeta `site/`, con `index.html`, `404.html`, las páginas de los ejercicios y sus capturas.
 
-📷 *Captura: contenido de `mkdocs-s3.yml` y salida de `mkdocs build`.*
-
 ---
 
 ## 2. Bucket público
 
 1. **Crear el bucket.** S3 → Crear bucket, con nombre `iaw-actividad21-4b-percyguitens` y región `us-east-1`.
-   📷 *Captura.*
 2. **Acceso público.** En Permisos desactivo *Bloquear todo el acceso público* y confirmo el aviso.
-   📷 *Captura.*
 3. **Alojamiento web estático.** En Propiedades lo activo, con índice `index.html` y error `404.html`.
-   📷 *Captura, con el punto de enlace del sitio web.*
 4. **Política de lectura pública** en Permisos → Política del bucket:
 
 ```json
@@ -60,8 +55,6 @@ El resultado queda en la carpeta `site/`, con `index.html`, `404.html`, las pág
 
 Permite a cualquiera (`Principal: "*"`) leer (`s3:GetObject`) cualquier objeto del bucket (`/*`). No permite listar, escribir ni borrar.
 
-📷 *Captura de la política guardada.*
-
 ---
 
 ## 3. Subir la documentación con la CLI
@@ -73,13 +66,13 @@ aws sts get-caller-identity
 aws s3 sync site/ s3://iaw-actividad21-4b-percyguitens --delete
 ```
 
-📷 *Captura: `get-caller-identity` y salida del `sync`.*
+![Salida del sync con la CLI](capturas4B/sync.png)
 
 ### Comprobación en el endpoint de S3
 
 Abrí `http://iaw-actividad21-4b-percyguitens.s3-website-us-east-1.amazonaws.com` y comprobé la portada y las páginas de los ejercicios 1B, 2B y 3B, con sus imágenes.
 
-📷 *Captura de la portada y de una página con imágenes.*
+![Portada de la documentación en el endpoint de S3](capturas4B/endpoint.png)
 
 > El endpoint de S3 es `http`, no `https`: el navegador lo marca como «No seguro». Es lo esperado: S3 como sitio web no admite HTTPS por sí solo.
 
@@ -88,8 +81,6 @@ Abrí `http://iaw-actividad21-4b-percyguitens.s3-website-us-east-1.amazonaws.com
 ## 4. Parte A: el bucket alimenta a Amplify
 
 **No realizada.** Amplify → Crear aplicación → Amazon S3 requiere permisos sobre Amplify que mi cuenta del Learner Lab no tiene.
-
-📷 *Captura del error o de la limitación, si se tiene.*
 
 Lo que pedía el enunciado en esta parte era copiar la política del bucket tras conectar Amplify y explicar cada regla. Como la conexión no se ha podido hacer, no hay una regla de Amplify que analizar; la política del bucket que sí existe es la de lectura pública del apartado 2.
 
@@ -113,10 +104,9 @@ arn:aws:cloudfront::194350525698:distribution/* because no identity-based policy
 allows the cloudfront:CreateDistribution action
 ```
 
-📷 *Captura de la configuración del origen (Other, endpoint, HTTP only).*
-📷 *Captura del error de permisos.*
+![Configuración del origen en CloudFront](capturas4B/config-front.png)
 
-El error indica que la política del rol del laboratorio no incluye esa acción, así que no se puede resolver desde mi cuenta. Se lo he comunicado al profesor.
+El error indica que la política del rol del laboratorio no incluye esa acción, así que no se puede resolver desde mi cuenta.
 
 ### Qué se esperaba comprobar (no probado)
 
@@ -134,15 +124,12 @@ mkdocs build --clean -f mkdocs-s3.yml
 aws s3 sync site/ s3://iaw-actividad21-4b-percyguitens --delete
 ```
 
-📷 *Captura de la salida del `sync`.*
-📷 *Captura de la portada en el endpoint con el cambio ya visible (recarga con Ctrl+F5).*
-
 ---
 
 ## 7. Incidencias y soluciones
 
 **1. Amplify y CloudFront sin permisos.**
-Mi usuario del Learner Lab no puede usar Amplify ni crear distribuciones de CloudFront (`cloudfront:CreateDistribution`). Al no poder resolverse desde mi cuenta, documento lo que preparé y el error, y se lo comunico al profesor.
+Mi usuario del Learner Lab no puede usar Amplify ni crear distribuciones de CloudFront (`cloudfront:CreateDistribution`). Al no poder resolverse desde mi cuenta, documento lo que preparé y el error literal que devuelve la consola.
 
 **2. Compilar con `site_url` vacío sin perder el de GitHub Pages.**
 Mi `mkdocs.yml` tiene `site_url` para GitHub Pages. En lugar de editarlo y volver a cambiarlo, uso `mkdocs-s3.yml` con `INHERIT`, que hereda toda la configuración y solo vacía `site_url` para la compilación de S3.
