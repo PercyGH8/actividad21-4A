@@ -39,7 +39,6 @@ exclude:
 
 > En Jekyll, la clave `exclude` de un segundo archivo de configuración **sustituye** a la del primero, no se suma. Por eso repito la lista que ya traía el tema y añado los archivos que no deben publicarse (capturas, configuración de Netlify y archivos del tema que no son del sitio).
 
-📷 *Captura: contenido de `_config.s3.yml`.*
 
 ### 1.2 Compilación
 
@@ -49,7 +48,7 @@ rm -rf _site
 bundle exec jekyll build --config _config.yml,_config.s3.yml
 ```
 
-📷 *Captura: salida de la compilación (`done in ... seconds`).*
+
 
 ### 1.3 Comprobaciones
 
@@ -60,18 +59,18 @@ ls _site/index.html _site/404.html
 
 El enlace de la publicación de Londres sale como `/londres-big-ben-y-tower-bridge/`, sin prefijo, lo que confirma que se ha aplicado `baseurl: ""`. En `_site` no aparece la carpeta de capturas ni los archivos excluidos.
 
-📷 *Captura: `ls _site` y comprobación de `index.html` y `404.html`.*
+
 
 ---
 
 ## 2. Crear y configurar el bucket (consola web)
 
 1. **Crear el bucket.** S3 → Crear bucket. Nombre `iaw-actividad21-3b-percyguitens`, región `us-east-1`.
-   📷 *Captura.*
+   
 2. **Acceso público.** En Permisos desactivo *Bloquear todo el acceso público* y confirmo el aviso.
-   📷 *Captura.*
+  
 3. **Alojamiento de sitios web estáticos.** En Propiedades lo activo, con documento de índice `index.html` y documento de error `404.html`.
-   📷 *Captura, con el punto de enlace del sitio web.*
+   
 4. **Política del bucket.** En Permisos → Política del bucket pego una política de lectura pública:
 
 ```json
@@ -97,7 +96,7 @@ Permite a cualquiera (`Principal: "*"`) leer (`s3:GetObject`) cualquier objeto d
 
 El sitio compilado está en la máquina virtual, así que descargué la carpeta `_site` desde VS Code a mi equipo y, en Objetos → Cargar, arrastré su **contenido** para que `index.html` quede en la raíz del bucket.
 
-📷 *Captura: lista de objetos subidos.*
+
 
 ### Comprobaciones en el endpoint
 
@@ -109,7 +108,7 @@ El sitio compilado está en la máquina virtual, así que descargué la carpeta 
 | Archivo | `/archive/` | Correcta |
 | URL inexistente | `/esto-no-existe` | Muestra la página 404 del tema |
 
-📷 *Una captura por cada prueba.*
+
 
 > El endpoint de S3 es `http`, no `https`: el navegador lo marca como «No seguro». Es lo esperado porque este método no incluye certificado.
 

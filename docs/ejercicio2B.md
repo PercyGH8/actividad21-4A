@@ -33,7 +33,7 @@ exclude:
 
 > En Jekyll, la clave `exclude` de un segundo archivo de configuración **sustituye** a la del primero, no se suma. Por eso repito los excluidos originales y añado `docs` (la compilación para GitHub Pages), las capturas y `amplify.yml`.
 
-📷 *Captura: contenido de `_config.aws.yml`.*
+
 
 ### 1.2 `amplify.yml`
 
@@ -121,7 +121,7 @@ Descargué la carpeta `_site` desde VS Code a mi equipo y, en Objetos → Cargar
 | Página interna | `/about.html` | Correcta |
 | URL inexistente | `/esto-no-existe` | Muestra la página 404 |
 
-📷 *Una captura por cada prueba.*
+
 
 > El endpoint de S3 es `http`, no `https`: el navegador lo marca como «No seguro». Es lo esperado porque este método no incluye certificado.
 

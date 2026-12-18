@@ -29,7 +29,7 @@ exclude:
 
 > Nota: en Jekyll, la clave `exclude` de un segundo archivo de configuración **sustituye** a la del primero, no se suma. Por eso repito los tres excluidos originales y añado `docs` y `si`.
 
-📷 *Captura: contenido de `_config.s3.yml` en VS Code.*
+
 
 ### 1.2 Compilación
 
@@ -41,7 +41,7 @@ bundle exec jekyll build --config _config.yml,_config.s3.yml
 
 Los avisos `Deprecation Warning` que aparecen son de Sass y del tema Minima (usa funciones antiguas como `lighten()`); no son errores.
 
-📷 *Captura: salida de la compilación (`done in ... seconds`).*
+
 
 ### 1.3 Comprobaciones
 
@@ -52,18 +52,18 @@ grep -o 'href="[^"]*about[^"]*"' _site/index.html
 
 El enlace sale como `href="/about/"`, sin el prefijo `/Actividad21-1A`, lo que confirma que la configuración de S3 se ha aplicado.
 
-📷 *Captura: `ls` de `index.html` y `404.html` y resultado del `grep`.*
+
 
 ---
 
 ## 2. Crear y configurar el bucket (consola web)
 
 1. **Crear el bucket.** S3 → Crear bucket. Nombre `iaw-actividad21-1b-percyguitens`, región `us-east-1`. (El nombre va en minúsculas porque S3 no admite mayúsculas.)
-   📷 *Captura.*
+   
 2. **Acceso público.** En Permisos desactivo *Bloquear todo el acceso público* y confirmo el aviso.
-   📷 *Captura.*
+   
 3. **Alojamiento de sitios web estáticos.** En Propiedades → Alojamiento de sitios web estáticos lo activo, con documento de índice `index.html` y documento de error `404.html`.
-   📷 *Captura, incluyendo el punto de enlace del sitio web.*
+  
 4. **Política del bucket.** En Permisos → Política del bucket pego una política de lectura pública:
 
 ```json
@@ -81,7 +81,7 @@ El enlace sale como `href="/about/"`, sin el prefijo `/Actividad21-1A`, lo que c
 
 Esta política permite a cualquiera (`Principal: "*"`) leer (`s3:GetObject`) cualquier objeto del bucket (`/*`). No permite listar, escribir ni borrar.
 
-📷 *Captura de la política guardada.*
+
 
 ---
 
@@ -89,7 +89,7 @@ Esta política permite a cualquiera (`Principal: "*"`) leer (`s3:GetObject`) cua
 
 La consola web solo sube archivos que están en mi equipo, y el sitio compilado está en la VM. Descargué la carpeta `_site` desde VS Code (clic derecho → *Download*) y, en Objetos → Cargar, arrastré el **contenido** de `_site` (no la carpeta, para que `index.html` quede en la raíz del bucket).
 
-📷 *Captura: lista de objetos subidos.*
+
 
 ### Comprobaciones en el endpoint
 
@@ -101,7 +101,6 @@ La consola web solo sube archivos que están en mi equipo, y el sitio compilado 
 | Página interna | `/proyectos/` | Correcta (ver incidencia 3) |
 | URL inexistente | `/esto-no-existe` | Muestra mi página 404 |
 
-📷 *Una captura por cada prueba.*
 
 > El endpoint de S3 es `http`, no `https`: el navegador lo marca como «No seguro». Es lo esperado, porque este método no incluye certificado.
 
@@ -126,7 +125,7 @@ Las copié del panel *AWS Details* del laboratorio a `~/.aws/credentials` (fuera
 aws sts get-caller-identity
 ```
 
-📷 *Captura de `aws sts get-caller-identity` (se puede difuminar la cuenta).*
+
 
 ### 4.3 Cambio visible y sincronización
 
@@ -140,9 +139,7 @@ aws s3 sync _site/ s3://iaw-actividad21-1b-percyguitens --delete
 
 `--delete` elimina del bucket los archivos que ya no existen en `_site`.
 
-📷 *Captura de `/contacto/` **antes**.*
-📷 *Captura de la salida del `sync`.*
-📷 *Captura de `/contacto/` **después** (recarga con Ctrl+F5).*
+
 
 ---
 
